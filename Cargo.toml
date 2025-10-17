@@ -1,0 +1,67 @@
+[package]
+name = "hypertensor-bridge-aggregator"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web framework
+axum = { version = "0.7", features = ["macros", "json"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tokio = { version = "1.0", features = ["full"] }
+
+# Database
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-uuid-1", "with-serde_json-1"] }
+deadpool-postgres = "0.10"
+tokio-postgres-rustls = "0.10"
+rustls = "0.21"
+
+# Message Queue
+redis = { version = "0.24", features = ["tokio-comp", "serde"] }
+deadpool-redis = "0.13"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Cryptography
+ethers = { version = "2.0", features = ["abigen", "ws"] }
+hex = "0.4"
+sha3 = "0.10"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging & Monitoring
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+prometheus = "0.13"
+metrics = "0.21"
+metrics-exporter-prometheus = "0.12"
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+dotenv = "0.15"
+clap = { version = "4.0", features = ["derive"] }
+
+# TLS/Security
+rustls-pemfile = "1.0"
+
+[dev-dependencies]
+# Testing framework
+tokio-test = "0.4"
+testcontainers = "0.15"
+serial_test = "3.0"
+tempfile = "3.8"
+futures = "0.3"
+
+# Test utilities
+pretty_assertions = "1.4"
+
+[[test]]
+name = "integration"
+path = "tests/integration/mod.rs"
+harness = true

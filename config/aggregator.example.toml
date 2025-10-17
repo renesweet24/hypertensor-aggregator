@@ -1,0 +1,71 @@
+# Hypertensor Bridge Aggregator Configuration
+
+[server]
+host = "0.0.0.0"
+port = 8080
+tls_enabled = false
+# Optional TLS configuration
+# tls_cert_path = "/certs/aggregator.crt"
+# tls_key_path = "/certs/aggregator.key"
+
+[database]
+host = "localhost"
+port = 5432
+user = "aggregator_user"
+password = "secure_password"
+dbname = "bridge_aggregator"
+max_connections = 20
+ssl_mode = "prefer"
+
+[redis]
+url = "redis://localhost:6379"
+max_connections = 10
+queue_name = "bridge_messages"
+signature_ttl = 3600  # 1 hour in seconds
+
+[validators]
+required_signatures = 3
+total_validators = 3
+
+# Validator 1 (Your Node)
+[[validators.list]]
+id = "validator_1"
+address = "0x742d35Cc6634C0532925a3b8D0C9964E5Bfe7fB4"
+public_key = "0x04f8f3b3e1e2d5c4a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4"
+stake_amount = "100000000000000000000000"
+active = true
+
+# Validator 2 (Adam's Node)
+[[validators.list]]
+id = "validator_2"
+address = "0x8ba1f109551bD432803012645Hac136c22C177e9"
+public_key = "0x04a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+stake_amount = "100000000000000000000000"
+active = true
+
+# Validator 3 (Sean's Node)
+[[validators.list]]
+id = "validator_3"
+address = "0x1aE0EA34a72D944a8C7603FfB3eC30a6669E454C"
+public_key = "0x04c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0"
+stake_amount = "100000000000000000000000"
+active = true
+
+[security]
+api_key_required = true
+rate_limit_per_minute = 100
+signature_verification = true
+message_expiry_seconds = 300  # 5 minutes
+
+[logging]
+level = "info"
+format = "json"  # json or text
+
+[metrics]
+enabled = true
+port = 9090
+path = "/metrics"
+
+[health]
+port = 8081
+path = "/health"
